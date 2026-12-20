@@ -369,7 +369,10 @@
 
     return `<main class="blog-main">
       <div class="article-stage" id="article-stage">
-        <div class="article-gutter" aria-hidden="true"></div>
+        <aside class="toc-desktop" id="toc-desktop" aria-label="${t('文章目录', 'Table of contents')}" hidden>
+          <div class="toc-title">${t('目录', 'Contents')}</div>
+          <ol class="toc-list" id="toc-desktop-list"></ol>
+        </aside>
         <article class="article-column">
           <a class="article-back" href="${postHref('')}">${icon('arrowLeft', 16)}<span>${t('返回博客列表', 'Back to Blog')}</span></a>
           <header class="article-header">
@@ -397,10 +400,7 @@
             <a href="${homeHref('')}">${t('返回个人主页', 'Back to homepage')} →</a>
           </nav>
         </article>
-        <aside class="toc-desktop" id="toc-desktop" aria-label="${t('文章目录', 'Table of contents')}" hidden>
-          <div class="toc-title">${t('目录', 'Contents')}</div>
-          <ol class="toc-list" id="toc-desktop-list"></ol>
-        </aside>
+        <div class="article-gutter" aria-hidden="true"></div>
       </div>
     </main>`;
   }

@@ -257,10 +257,11 @@
   margin-top: 38px;
 }
 
-/* Table of Contents (Right Marginalia on Wide Desktop) */
+/* Table of Contents (Left Marginalia on Wide Desktop) */
 
 .toc-desktop {
-  grid-column: 3;
+  grid-column: 1;
+  justify-self: end;
   position: sticky;
   top: 36px;
   margin-top: 52px;
@@ -270,6 +271,10 @@
   max-height: calc(100vh - 72px);
   overflow-y: auto;
   scrollbar-width: thin;
+}
+
+.article-gutter {
+  grid-column: 3;
 }
 
 .toc-desktop[hidden],

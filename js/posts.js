@@ -44,15 +44,15 @@ const posts = [
   {
     slug: 'spinor-notes',
     file: 'posts/spinor-notes.md',
-    date: '2026-10-28',
+    date: '2026-12-21',
     lang: 'zh',
     title: [
       '旋量笔记',
       'Notes on Spinor Analysis'
     ],
     summary: [
-      '从共轭空间与二维复旋量空间出发，构造 Minkowski 时空、类光旗帜与 SL(2,C) 到 Lorentz 群的二重覆叠，讨论二阶张量的旋量分解以及 SL(2,C) 与 SU(2) 旋量上的 Hermitian 内积结构。',
-      'From conjugate vector spaces and 2D complex spinor spaces to Minkowski spacetime, null flags, the double cover SL(2,C) → SO⁺(1,3), spinor decompositions of rank-2 tensors, and Hermitian structures relating SL(2,C) and SU(2) spinors.'
+      '从共轭空间与二维复旋量空间出发，构造 Minkowski 时空、类光旗帜与 SL(2,C) 二重覆叠，讨论二阶张量的旋量分解、Hermitian 内积结构，以及弯曲时空中的自旋结构、自旋联络与旋量型张量场的协变导数。',
+      'From conjugate vector spaces, Minkowski spacetime, null flags, and the SL(2,C) double cover to rank-2 spinor decompositions, Hermitian structures, spin structures, spin connections, and covariant derivatives of spinor-tensor fields in curved spacetime.'
     ],
     tags: [
       ['数学物理', 'Mathematical Physics'],
