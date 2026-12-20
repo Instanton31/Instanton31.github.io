@@ -36,20 +36,20 @@ const profile = {
 
   // 首页与“关于我”正文段落（{university}、{school}、{teacher} 会自动替换为对应链接）
   intro: [
-    '我在{university}\u2009{school}读本科，主修物理学，辅修数学。',
-    'I’m an undergraduate at the {school}, {university}. I major in physics and minor in mathematics.'
+    '我目前是一名就读于{university}\u2009{school}的本科生，主修物理学专业，辅修数学专业。',
+    'I’m currently an undergraduate at the {school}, {university}, majoring in physics and minoring in mathematics.'
   ],
   study: [
-    '我正跟随{teacher}学习和研究黑洞物理。',
-    'I’m currently studying black hole physics under the guidance of {teacher}.'
+    '我目前正在跟随{teacher}学习和研究黑洞物理。',
+    'I’m studying and researching black hole physics under the guidance of {teacher}.'
   ],
   interests: [
-    '我对数学物理和理论物理感兴趣，尤其关注几何拓扑、意象理论、弯曲时空量子场论、超弦理论、超引力和黑洞热力学。',
-    'My interests in mathematical and theoretical physics include geometric topology, topos theory, quantum field theory in curved spacetime, superstring theory, supergravity and black hole thermodynamics.'
+    '我对数学物理和理论物理感兴趣，关注的领域包括几何拓扑、意象理论、弯曲时空量子场论、超弦、引力和黑洞理论。',
+    'My interests in mathematical and theoretical physics include geometric topology, topos theory, quantum field theory in curved spacetime, superstrings, gravity, and black hole theory.'
   ],
   philosophy: [
-    '在物理之外，我也对德国古典哲学和现象学感兴趣。',
-    'Outside physics, I’m interested in classical German philosophy and phenomenology.'
+    '在数学与物理之外，我也喜欢阅读哲学，主要对于德国古典哲学和现象学感兴趣。',
+    'Outside mathematics and physics, I also enjoy reading philosophy, with a particular interest in classical German philosophy and phenomenology.'
   ],
   publicationStatus: [
     '目前尚未发表论文。',
