@@ -76,11 +76,20 @@
       .join('')}</div>`;
   }
 
+  function blogHref(slug = '') {
+    const params = new URLSearchParams();
+    if (slug) params.set('post', slug);
+    if (!en) params.set('lang', 'zh');
+    const qs = params.toString();
+    return qs ? `blog.html?${qs}` : 'blog.html';
+  }
+
   function renderHeader() {
     const navItems = [
       ['home', t('首页', 'Home')],
-      ['research', t('研究兴趣', 'Research')],
       ['about', t('关于我', 'About')],
+      ['research', t('研究兴趣', 'Research')],
+      ['blog', t('博客', 'Blog')],
       ['contact', t('联系我', 'Contact')]
     ];
     return `<header><div class="wrap bar">
@@ -123,6 +132,42 @@
             `<div class="field"><canvas data-figure="${index}" width="450" height="290" aria-hidden="true"></canvas><div><h3>${escapeText(tr(pair))}</h3><small>${escapeText(pair[+!en])}</small></div></div>`
         )
         .join('')}</div>
+    </section>`;
+  }
+
+  function renderBlogPreview() {
+    if (typeof posts === 'undefined' || !posts.length) return '';
+    const recent = posts.slice(0, 3);
+    return `<section class="blog-preview wrap" id="blog">
+      <div class="section-head">
+        <h2>${t('学术博客', 'Blog')}</h2>
+        <a class="section-link" href="${blogHref()}">${t('全部文章 →', 'All posts →')}</a>
+      </div>
+      <ul class="preview-list">${recent
+        .map((post) => {
+          const langBadge =
+            post.lang === 'zh' && en
+              ? '<span class="preview-lang">中文</span>'
+              : post.lang === 'en' && !en
+                ? '<span class="preview-lang">English</span>'
+                : '';
+          return `<li class="preview-item">
+            <a class="preview-card" href="${blogHref(post.slug)}">
+              <time class="preview-date" datetime="${escapeText(post.date)}">${escapeText(post.date)}</time>
+              <div class="preview-body">
+                <div class="preview-title-row">
+                  <h3>${escapeText(tr(post.title))}</h3>
+                  ${langBadge}
+                </div>
+                <p class="preview-summary">${escapeText(tr(post.summary))}</p>
+                <div class="preview-tags">${(post.tags || [])
+                  .map((tag) => `<span>${escapeText(tr(tag))}</span>`)
+                  .join('')}</div>
+              </div>
+            </a>
+          </li>`;
+        })
+        .join('')}</ul>
     </section>`;
   }
 
@@ -261,7 +306,7 @@
     $('#app').innerHTML = `
       <div id="home">
         <div class="cover">${renderHeader()}${renderHero()}</div>
-        <main>${renderResearch()}${renderAbout()}${renderContact()}</main>
+        <main>${renderAbout()}${renderResearch()}${renderBlogPreview()}${renderContact()}</main>
         <footer class="wrap">
           <span>© ${escapeText(profile.name[1])}</span>
           <a href="#home">${t('回到顶部', 'Back to top')}</a>
@@ -308,7 +353,7 @@
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   window.addEventListener('resize', updateActiveNav);
 
-  if (['#home', '#research', '#about', '#contact'].includes(location.hash)) {
+  if (['#home', '#about', '#research', '#blog', '#contact'].includes(location.hash)) {
     const target = $(location.hash);
     if (target) target.scrollIntoView();
   }
