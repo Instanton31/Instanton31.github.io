@@ -4,6 +4,10 @@
   padding: 58px 0 92px;
 }
 
+.blog-archive {
+  max-width: 840px;
+}
+
 .blog-head {
   padding-bottom: 34px;
   border-bottom: 1px solid var(--rule);
@@ -233,36 +237,53 @@
   margin-top: 18px;
 }
 
-.article-layout {
+/* Symmetric 3-column stage keeps the 760px article column mathematically dead center */
+
+.article-stage {
+  width: min(1360px, 100% - 48px);
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 760px) 220px;
-  justify-content: space-between;
-  gap: 56px;
-  margin-top: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+  column-gap: clamp(28px, 3.2vw, 52px);
   align-items: start;
 }
 
-.article-layout.no-toc {
-  grid-template-columns: minmax(0, 780px);
+.article-column {
+  grid-column: 2;
+  min-width: 0;
 }
 
-/* Table of Contents */
+.article-column .prose {
+  margin-top: 38px;
+}
+
+/* Table of Contents (Right Marginalia on Wide Desktop) */
 
 .toc-desktop {
+  grid-column: 3;
   position: sticky;
-  top: 32px;
-  border-left: 1px solid var(--rule);
-  padding-left: 18px;
-  max-height: calc(100vh - 64px);
+  top: 36px;
+  margin-top: 52px;
+  width: 100%;
+  max-width: 236px;
+  padding: 2px 0 2px 4px;
+  max-height: calc(100vh - 72px);
   overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.toc-desktop[hidden],
+.toc-inline[hidden] {
+  display: none;
 }
 
 .toc-title {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sub);
+  padding-left: 17px;
   margin-bottom: 12px;
 }
 
@@ -272,15 +293,52 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+}
+
+.toc-desktop .toc-list {
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+
+.toc-list li {
+  position: relative;
 }
 
 .toc-list a {
   display: block;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.855rem;
+  line-height: 1.5;
   color: var(--sub);
-  padding: 2px 0;
+  padding: 3px 0;
+  overflow-wrap: break-word;
+  transition: color 0.18s;
+}
+
+.toc-list .katex {
+  font-size: 0.96em;
+  color: inherit;
+}
+
+.toc-item-h2 {
+  margin-top: 7px;
+}
+
+.toc-item-h2:first-child {
+  margin-top: 0;
+}
+
+.toc-item-h2 a {
+  color: var(--copy);
+  font-weight: 500;
+}
+
+.toc-item-h3 {
+  padding-left: 12px;
+}
+
+.toc-item-h3 a {
+  font-size: 0.815rem;
 }
 
 .toc-list a:hover,
@@ -288,33 +346,65 @@
   color: var(--accent);
 }
 
-.toc-list a.active {
-  font-weight: 600;
+.toc-desktop .toc-list a.active::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: var(--accent);
+  border-radius: 1px;
 }
 
-.toc-item-h3 {
-  padding-left: 12px;
-}
+/* Collapsible Inline TOC (Tablet & Mobile, keeps article centered) */
 
-.toc-mobile {
+.toc-inline {
   display: none;
-  margin: 24px 0 8px;
+  margin: 24px 0 6px;
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: #f5f3ea;
   padding: 12px 16px;
 }
 
-.toc-mobile summary {
+.toc-inline summary {
+  list-style: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--fg);
 }
 
-.toc-mobile .toc-list {
+.toc-inline summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-inline summary::after {
+  content: "▾";
+  color: var(--sub);
+  font-size: 0.85rem;
+  transition: transform 0.18s;
+}
+
+.toc-inline[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.toc-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.toc-inline .toc-list {
   margin-top: 12px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule);
 }
 
@@ -645,18 +735,23 @@
 
 /* Responsive */
 
-@media (max-width: 1060px) {
-  .article-layout {
+@media (max-width: 1220px) {
+  .article-stage {
     display: block;
-    margin-top: 28px;
+    width: min(760px, 100% - var(--gap) * 2);
   }
 
+  .article-gutter,
   .toc-desktop {
     display: none;
   }
 
-  .toc-mobile {
+  .toc-inline:not([hidden]) {
     display: block;
+  }
+
+  .article-column .prose {
+    margin-top: 28px;
   }
 }
 
@@ -699,14 +794,16 @@
 
 @media print {
   .article-back,
+  .article-gutter,
   .toc-desktop,
-  .toc-mobile,
+  .toc-inline,
   .article-nav,
   .tag-bar {
     display: none !important;
   }
 
-  .article-layout {
+  .article-stage {
     display: block;
+    width: 100%;
   }
 }

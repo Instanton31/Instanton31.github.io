@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>=Stealth},
+  every diagram/.style={color=ink},
+  every arrow/.append style={line width=0.68pt}
+}
+
+\begin{document}
+\begin{tikzcd}[row sep=2.4em, column sep=2.6em]
+  \ker f \arrow[r, hook] & X \arrow[rr, "f"] \arrow[dr, two heads] & & Y \arrow[r, two heads] & \operatorname{coker} f \\
+  & & \mathrm{Coim}\, f \arrow[r, dashed, accent, "\cong"] & \mathrm{Im}\, f \arrow[u, hook] &
+\end{tikzcd}
+\end{document}

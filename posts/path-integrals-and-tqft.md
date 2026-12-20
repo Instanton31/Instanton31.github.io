@@ -2,8 +2,6 @@
 
 *A Brief Introduction to Path Integrals and Topological Quantum Field Theory*
 
-*作者：pleut 未来道具研究所*
-
 ## 第一章 路径积分简介
 
 ### 1.1 经典力学中的最小作用量原理
@@ -294,15 +292,15 @@ $$J_t(L)=\frac{Z(L)}{Z(\varnothing)},\qquad t=\exp\Bigl(\frac{2\pi i}{k+h^\vee}\
 
 考虑 $S^3$ 中一个纽结的局部交叉，例如三叶结。取一个与它横截相交于四点的 $S^2$，它把带纽结的 $S^3$ 分割为两个以 $S^2$ 为边的流形 $B_L$、$B_R$；只考虑右侧的局部交叉 $B_R$（见下图）。
 
-![分割 S3 中的纽结](assets/posts/witten-fig7ab.png)
+![分割 S3 中的纽结](assets/posts/witten-split.svg)
 
-*图：分割 $S^3$ 中的纽结（图源：Witten, Quantum Field Theory and the Jones Polynomial, 1989, Fig. 8）*
+*图：分割 $S^3$ 中的纽结（参考 Witten, Quantum Field Theory and the Jones Polynomial, 1989, Fig. 8 以 TikZ 重绘）*
 
 $B_R$ 给出 $\mathcal{H}(S^2)$ 中的一个对偶向量，记为 $\psi_1$。再考虑另外两个球体（带穿线纽结）。它们具有不同的交叉方式，因此分别给出不同的对偶向量 $\psi_2$、$\psi_3$（见下图）。
 
-![拆接关系](assets/posts/witten-fig7.png)
+![拆接关系](assets/posts/witten-skein.svg)
 
-*图：拆接关系（图源：Witten, Quantum Field Theory and the Jones Polynomial, 1989, Fig. 8）*
+*图：拆接关系（参考 Witten, Quantum Field Theory and the Jones Polynomial, 1989, Fig. 8 以 TikZ 重绘）*
 
 这里我们需要一个来自于对平坦联络模空间做几何量子化的过程得到的结论，我们断言：
 

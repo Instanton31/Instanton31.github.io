@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>=Stealth},
+  every diagram/.style={color=ink},
+  every arrow/.append style={line width=0.68pt}
+}
+
+\begin{document}
+\begin{tikzcd}[row sep=2.6em, column sep=3.8em]
+  Z \arrow[r, "h"] \arrow[d, "h"'] & X \arrow[d, "\mathrm{Id}_X \times g"'] \arrow[ddr, bend left=22, "g"] & \\
+  X \arrow[r, "\mathrm{Id}_X \times f"] \arrow[drr, bend right=18, "f"'] & X \times Y \arrow[dr, "\pi_0", accent] & \\
+  & & Y
+\end{tikzcd}
+\end{document}

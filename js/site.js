@@ -134,23 +134,12 @@
   }
 
   function renderAbout() {
-    const advisorLink = externalLink(tr(profile.advisorURL), escapeText(tr(profile.advisor)), 'inline-link');
     return `<section id="about" class="bio wrap">
       ${renderPhoto()}
       <div>
         <h2>${t('关于我', 'About me')}</h2>
         <p>${escapeText(tr(profile.aboutNote))}</p>
         <p>${escapeText(tr(profile.philosophy))}</p>
-        <dl class="bio-facts">
-          <div>
-            <dt>${t('教育背景', 'Education')}</dt>
-            <dd>${escapeText(tr(profile.education))}</dd>
-          </div>
-          <div>
-            <dt>${t('指导教师', 'Advisor')}</dt>
-            <dd>${advisorLink}</dd>
-          </div>
-        </dl>
       </div>
     </section>`;
   }
@@ -173,7 +162,7 @@
     const hasProjects = Array.isArray(profile.projects) && profile.projects.length > 0;
     if (!hasPosts && !hasProjects) return '';
 
-    const recent = hasPosts ? posts.slice(0, 3) : [];
+    const recent = hasPosts ? posts.slice(0, 4) : [];
     const postsHtml = hasPosts
       ? `<ul class="preview-list">${recent
           .map((post) => {

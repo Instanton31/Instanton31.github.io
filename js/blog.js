@@ -80,7 +80,10 @@
           displayMode,
           throwOnError: false,
           strict: 'ignore',
-          trust: false
+          trust: false,
+          macros: {
+            '\\relbar': '\\mathrel{-}'
+          }
         });
       } catch {
         // Fallback below if KaTeX throws unexpectedly.
@@ -110,8 +113,11 @@
   }
 
   function renderMarkdownDocument(rawMarkdown) {
-    // Normalize CRLF and strip optional YAML frontmatter
-    let src = rawMarkdown.replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n+/, '');
+    // Strip UTF-8 BOM, normalize CRLF, and strip optional YAML frontmatter
+    let src = rawMarkdown
+      .replace(/^\uFEFF/, '')
+      .replace(/\r\n/g, '\n')
+      .replace(/^---\n[\s\S]*?\n---\n+/, '');
 
     // Strip a leading single H1 title because the manuscript header already displays it
     const leadingH1 = src.match(/^\s*#\s+(.+?)\s*\n+/);
@@ -249,10 +255,12 @@
     headings.forEach((heading, index) => {
       const id = `sec-${index + 1}`;
       heading.id = id;
+      const clone = heading.cloneNode(true);
+      clone.querySelectorAll('a').forEach((a) => a.replaceWith(...a.childNodes));
       toc.push({
         id,
         level: heading.tagName.toLowerCase(),
-        text: heading.textContent.trim()
+        html: clone.innerHTML.trim()
       });
     });
 
@@ -340,7 +348,7 @@
           .join('')}</ul>`
       : `<p class="blog-empty">${t('暂无匹配的文章。', 'No matching notes found.')}</p>`;
 
-    return `<main class="blog-main wrap">
+    return `<main class="blog-main wrap blog-archive">
       <section class="blog-head">
         <h1>${t('学术博客', 'Academic Blog')}</h1>
         <p class="blog-subtitle">${t(
@@ -359,45 +367,46 @@
     const showOrigTitle = (en && post.lang === 'zh') || (!en && post.lang === 'en');
     const origTitle = showOrigTitle ? post.title[post.lang === 'zh' ? 0 : 1] : '';
 
-    return `<main class="blog-main wrap">
-      <a class="article-back" href="${postHref('')}">${icon('arrowLeft', 16)}<span>${t('返回博客列表', 'Back to Blog')}</span></a>
-      <article>
-        <header class="article-header">
-          <div class="article-meta">
-            <time datetime="${escapeText(post.date)}">${escapeText(post.date)}</time>
-            <span class="meta-sep">·</span>
-            <span id="reading-time">${t('加载中…', 'Loading…')}</span>
-            ${postLangBadge(post.lang)}
-          </div>
-          <h1>${escapeText(tr(post.title))}</h1>
-          ${origTitle ? `<div class="article-orig-title" lang="${post.lang === 'zh' ? 'zh-CN' : 'en'}">${escapeText(origTitle)}</div>` : ''}
-          <div class="post-tags">${(post.tags || [])
-            .map((tag) => `<span class="post-tag">${escapeText(tr(tag))}</span>`)
-            .join('')}</div>
-        </header>
-        <details class="toc-mobile" id="toc-mobile" hidden>
-          <summary>${t('目录', 'Contents')}</summary>
-          <ul class="toc-list" id="toc-mobile-list"></ul>
-        </details>
-        <div class="article-layout" id="article-layout">
+    return `<main class="blog-main">
+      <div class="article-stage" id="article-stage">
+        <div class="article-gutter" aria-hidden="true"></div>
+        <article class="article-column">
+          <a class="article-back" href="${postHref('')}">${icon('arrowLeft', 16)}<span>${t('返回博客列表', 'Back to Blog')}</span></a>
+          <header class="article-header">
+            <div class="article-meta">
+              <time datetime="${escapeText(post.date)}">${escapeText(post.date)}</time>
+              <span class="meta-sep">·</span>
+              <span id="reading-time">${t('加载中…', 'Loading…')}</span>
+              ${postLangBadge(post.lang)}
+            </div>
+            <h1>${escapeText(tr(post.title))}</h1>
+            ${origTitle ? `<div class="article-orig-title" lang="${post.lang === 'zh' ? 'zh-CN' : 'en'}">${escapeText(origTitle)}</div>` : ''}
+            <div class="post-tags">${(post.tags || [])
+              .map((tag) => `<span class="post-tag">${escapeText(tr(tag))}</span>`)
+              .join('')}</div>
+          </header>
+          <details class="toc-inline" id="toc-inline" hidden>
+            <summary><span>${t('文章目录', 'Contents')}</span><span class="toc-count" id="toc-count"></span></summary>
+            <ol class="toc-list" id="toc-inline-list"></ol>
+          </details>
           <div class="prose" id="prose">
             <p class="article-status">${t('正在加载文章内容…', 'Loading article…')}</p>
           </div>
-          <aside class="toc-desktop" id="toc-desktop" aria-label="${t('文章目录', 'Table of contents')}" hidden>
-            <div class="toc-title">${t('目录', 'Contents')}</div>
-            <ul class="toc-list" id="toc-desktop-list"></ul>
-          </aside>
-        </div>
-        <nav class="article-nav" aria-label="${t('文章导航', 'Article navigation')}">
-          <a href="${postHref('')}">← ${t('全部博客文章', 'All blog posts')}</a>
-          <a href="${homeHref('')}">${t('返回个人主页', 'Back to homepage')} →</a>
-        </nav>
-      </article>
+          <nav class="article-nav" aria-label="${t('文章导航', 'Article navigation')}">
+            <a href="${postHref('')}">← ${t('全部博客文章', 'All blog posts')}</a>
+            <a href="${homeHref('')}">${t('返回个人主页', 'Back to homepage')} →</a>
+          </nav>
+        </article>
+        <aside class="toc-desktop" id="toc-desktop" aria-label="${t('文章目录', 'Table of contents')}" hidden>
+          <div class="toc-title">${t('目录', 'Contents')}</div>
+          <ol class="toc-list" id="toc-desktop-list"></ol>
+        </aside>
+      </div>
     </main>`;
   }
 
   function renderNotFound() {
-    return `<main class="blog-main wrap">
+    return `<main class="blog-main wrap blog-archive">
       <a class="article-back" href="${postHref('')}">${icon('arrowLeft', 16)}<span>${t('返回博客列表', 'Back to Blog')}</span></a>
       <p class="article-status">${t('未找到该文章，请返回博客列表查看全部内容。', 'Article not found. Return to the blog list to browse available notes.')}</p>
     </main>`;
@@ -458,32 +467,30 @@
       proseEl.innerHTML = html;
 
       const toc = enhanceProseAndBuildToc(proseEl);
-      const layoutEl = $('#article-layout');
       const desktopToc = $('#toc-desktop');
-      const mobileToc = $('#toc-mobile');
+      const inlineToc = $('#toc-inline');
 
       if (toc.length) {
         const tocItemsHtml = toc
           .map(
             (item) =>
-              `<li class="toc-item-${item.level}"><a href="#${item.id}">${escapeText(item.text)}</a></li>`
+              `<li class="toc-item-${item.level}"><a href="#${item.id}">${item.html}</a></li>`
           )
           .join('');
         $('#toc-desktop-list').innerHTML = tocItemsHtml;
-        $('#toc-mobile-list').innerHTML = tocItemsHtml;
+        $('#toc-inline-list').innerHTML = tocItemsHtml;
+        const countEl = $('#toc-count');
+        if (countEl) countEl.textContent = t(`${toc.length} 节`, `${toc.length} sections`);
         desktopToc.hidden = false;
-        mobileToc.hidden = false;
-        layoutEl.classList.remove('no-toc');
+        inlineToc.hidden = false;
 
-        all('#toc-mobile-list a').forEach((link) => {
+        all('#toc-inline-list a').forEach((link) => {
           link.addEventListener('click', () => {
-            mobileToc.open = false;
+            inlineToc.open = false;
           });
         });
 
         setupTocScrollSpy(toc);
-      } else {
-        layoutEl.classList.add('no-toc');
       }
 
       if (location.hash) {

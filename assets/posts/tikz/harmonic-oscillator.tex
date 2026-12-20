@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  axis lines=middle,
+  xlabel={$x$},
+  xlabel style={ink, font=\small, at={(ticklabel* cs:1.02)}, anchor=west},
+  xmin=-1.6, xmax=2.0,
+  ymin=-0.9, ymax=3.35,
+  xtick=\empty,
+  ytick=\empty,
+  samples=400,
+  domain=0:2.35619,
+  width=6.2cm, height=7.0cm,
+  clip=false,
+  axis line style={ink, line width=0.9pt, -{Stealth[length=5.5pt,width=4pt]}},
+]
+  \draw[muted, line width=0.7pt, densely dashed, opacity=0.7] (axis cs:1,-0.9) -- (axis cs:1,3.35);
+  \draw[muted, line width=0.7pt, densely dashed, opacity=0.7] (axis cs:-1,-0.9) -- (axis cs:-1,3.35);
+  \addplot[accent, line width=1.45pt, smooth] ({cos(deg(x))}, {x});
+  \addplot[only marks, mark=*, mark size=2.1pt, accent] coordinates {(1,0) (-0.7071,2.35619)};
+  \node[ink, font=\small, anchor=north west] at (axis cs:1.06,-0.04) {$(x_1,t_1)$};
+  \node[ink, font=\small, anchor=south east] at (axis cs:-0.78,2.32) {$(x_2,t_2)$};
+  \node[ink, font=\small] at (axis cs:0.26,3.22) {$t$};
+  \node[accent, font=\small, anchor=west] at (axis cs:0.46,1.18) {$x(t)$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>=Stealth},
+  every diagram/.style={color=ink},
+  every arrow/.append style={line width=0.68pt}
+}
+
+\begin{document}
+\begin{tikzcd}[row sep=2.6em, column sep=3.2em]
+  0 \arrow[r] & X \arrow[r, "{(\mathrm{Id}_X,\,0)}"] \arrow[d, "\mathrm{Id}_X"'] & X \oplus Z \arrow[r, "{(0,\,\mathrm{Id}_Z)}"] \arrow[d, "{(f,\,h)}", accent] & Z \arrow[r] \arrow[d, "\mathrm{Id}_Z"] & 0 \\
+  0 \arrow[r] & X \arrow[r, "f"'] & Y \arrow[r, "g"'] & Z \arrow[r] & 0
+\end{tikzcd}
+\end{document}

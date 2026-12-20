@@ -7,10 +7,6 @@ const profile = {
   universityURL: ['https://www.bnu.edu.cn/', 'https://english.bnu.edu.cn/'],
   school: ['物理与天文学院', 'School of Physics and Astronomy'],
   schoolURL: 'https://physics.bnu.edu.cn/',
-  education: [
-    '北京师范大学 · 物理学主修，数学辅修',
-    'Beijing Normal University · Physics (Minor in Mathematics)'
-  ],
 
   // 可选：简历 PDF 路径。放入 assets/cv.pdf 后改为 'assets/cv.pdf'，首页按钮栏会自动显示 CV 入口
   cv: '',

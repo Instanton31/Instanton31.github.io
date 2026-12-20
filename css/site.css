@@ -718,32 +718,6 @@ h3 {
   margin-top: 8px;
 }
 
-.bio-facts {
-  margin: 24px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-  display: grid;
-  gap: 8px;
-  font-size: 0.96rem;
-}
-
-.bio-facts > div {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
-}
-
-.bio-facts dt {
-  color: var(--sub);
-  font-size: 0.88rem;
-}
-
-.bio-facts dd {
-  margin: 0;
-  color: var(--fg);
-}
-
 /* Contact */
 
 .contact,
@@ -1173,11 +1147,6 @@ footer {
   .bio p {
     font-size: 1rem;
     line-height: 1.83;
-  }
-
-  .bio-facts > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
 
   .research-lead {

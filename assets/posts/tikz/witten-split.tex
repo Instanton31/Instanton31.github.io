@@ -1,0 +1,157 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+\definecolor{tint}{HTML}{F3F1E8}
+
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position #1 with {\arrow{Stealth[length=5.5pt,width=4.2pt]}}
+    }
+  },
+  midarrow/.default=0.5,
+  over/.style={
+    preaction={draw=white, line width=4.6pt, line cap=butt}
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[scale=1, line cap=round, line join=round]
+
+  % ============================================================
+  % Left: S^3 containing oriented trefoil knot & cutting S^2
+  % ============================================================
+  \begin{scope}[shift={(0,0)}]
+    % Subtle ambient sphere S^3
+    \draw[ink, line width=1.05pt] (0,0) circle (2.05);
+    % Equatorial guide circle of S^3
+    \draw[muted, line width=0.65pt, densely dashed, opacity=0.55]
+      (2.05,0) arc[start angle=0, end angle=180, x radius=2.05, y radius=0.46];
+    \draw[muted, line width=0.7pt, opacity=0.65]
+      (-2.05,0) arc[start angle=180, end angle=360, x radius=2.05, y radius=0.46];
+
+    % Trefoil knot: x = 0.44*(sin t + 2 sin 2t), y = 0.44*(cos t - 2 cos 2t)
+    \begin{scope}[shift={(0,0.08)}]
+      % Base closed curve
+      \draw[ink, line width=1.45pt, samples=200, smooth, variable=\t, domain=0:360]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+
+      % Over-crossing 2 (top, t in [88, 122])
+      \draw[ink, line width=1.45pt, over, samples=28, smooth, variable=\t, domain=88:122]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+
+      % Over-crossing 3 (bottom-left, t in [328, 362])
+      \draw[ink, line width=1.45pt, over, samples=28, smooth, variable=\t, domain=328:362]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+
+      % Orientation arrow on bottom lobe (t = 180 deg: (0, -1.32), tangent +x)
+      \draw[ink, line width=1.45pt, -{Stealth[length=6pt,width=4.4pt]}] (-0.10,-1.32) -- (0.12,-1.32);
+
+      % Isolated crossing inside cutting 2-sphere S^2 (highlighted in accent)
+      % Under-strand inside S^2 (t in [2.6, 29.6])
+      \draw[accent, line width=1.55pt, samples=24, smooth, variable=\t, domain=2.6:29.6]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+      % Over-strand halo strictly near crossing center (t in [216, 233]) so S^2 circle stays crisp
+      \draw[white, line width=4.6pt, line cap=butt, samples=16, smooth, variable=\t, domain=216:233]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+      % Over-strand inside S^2 (t in [210.5, 237.5])
+      \draw[accent, line width=1.55pt, samples=24, smooth, variable=\t, domain=210.5:237.5]
+        plot ({0.44*(sin(\t) + 2*sin(2*\t))}, {0.44*(cos(\t) - 2*cos(2*\t))});
+
+      % Cutting 2-sphere S^2 intersecting the trefoil at 4 exact punctures
+      \draw[accent, line width=0.95pt, densely dashed] (0.5653,-0.3264) circle (0.48);
+      \foreach \px/\py in {0.0997/-0.4368, 0.9732/-0.0680, 0.5463/-0.8057, 0.4265/0.1355} {
+        \fill[accent] (\px,\py) circle (1.75pt);
+      }
+      \node[accent, font=\small] at (1.28,-0.70) {$S^2$};
+    \end{scope}
+
+    \node[ink, font=\small] at (-1.75,1.72) {$S^3$};
+    \node[muted, font=\small] at (0,-2.48) {$L \subset S^3$};
+  \end{scope}
+
+  % ============================================================
+  % Transition arrow
+  % ============================================================
+  \draw[muted, line width=0.95pt, -{Stealth[length=6pt,width=4.5pt]}] (2.52,0) -- (3.32,0);
+
+  % ============================================================
+  % Right: Split into B_L and B_R along 4-punctured S^2
+  % ============================================================
+
+  % --- B_L (left half-ball) ---
+  \begin{scope}[shift={(5.45,0)}]
+    % Left dome outline
+    \draw[ink, line width=1.05pt]
+      (1.12,1.45) .. controls (-0.75,1.45) and (-1.62,0.88) .. (-1.62,0)
+                  .. controls (-1.62,-0.88) and (-0.75,-1.45) .. (1.12,-1.45);
+    % Boundary S^2 ellipse (back dashed left, front solid right)
+    \draw[muted, line width=0.85pt, densely dashed]
+      (1.12,1.45) arc[start angle=90, end angle=270, x radius=0.40, y radius=1.45];
+    \draw[ink, line width=1.05pt]
+      (1.12,-1.45) arc[start angle=-90, end angle=90, x radius=0.40, y radius=1.45];
+
+    % 4 oriented strands drawn first so they emerge cleanly from the hatched blob
+    \draw[ink, line width=1.25pt, midarrow=0.64] (0.00, 0.82) -- (1.18, 0.82);
+    \draw[ink, line width=1.25pt, midarrow=0.62] (0.30, 0.28) -- (1.18, 0.28);
+    \draw[ink, line width=1.25pt, midarrow=0.40] (1.18,-0.28) -- (0.30,-0.28);
+    \draw[ink, line width=1.25pt, midarrow=0.42] (1.18,-0.82) -- (0.00,-0.82);
+
+    % Hatched interior tangle blob (clipped explicit hatching for 100% cross-browser SVG fidelity)
+    \def\blobpath{(-0.98,0) .. controls (-0.98,0.88) and (-0.52,0.98) .. (-0.10,0.98)
+                  .. controls (0.34,0.98) and (0.50,0.62) .. (0.50,0)
+                  .. controls (0.50,-0.62) and (0.34,-0.98) .. (-0.10,-0.98)
+                  .. controls (-0.52,-0.98) and (-0.98,-0.88) .. (-0.98,0) -- cycle}
+    \fill[tint] \blobpath;
+    \begin{scope}
+      \clip \blobpath;
+      \foreach \k in {-2.0,-1.84,...,2.0} {
+        \draw[muted, line width=0.55pt, opacity=0.55] (\k,-1.2) -- (\k+1.6,1.2);
+      }
+    \end{scope}
+    \draw[ink, line width=0.9pt] \blobpath;
+
+    \foreach \y in {0.82, 0.28, -0.28, -0.82} {
+      \fill[ink] (1.18,\y) circle (1.9pt);
+    }
+
+    \node[ink, font=\small] at (-0.15,-1.95) {$B_L$};
+    \node[muted, font=\footnotesize] at (1.58,1.68) {$S^2$};
+  \end{scope}
+
+  % --- B_R (right half-ball with local crossing) ---
+  \begin{scope}[shift={(7.55,0)}]
+    % Boundary S^2 ellipse (front solid left, back dashed right)
+    \draw[ink, line width=1.05pt]
+      (0,1.45) arc[start angle=90, end angle=270, x radius=0.40, y radius=1.45];
+    \draw[muted, line width=0.85pt, densely dashed]
+      (0,-1.45) arc[start angle=-90, end angle=90, x radius=0.40, y radius=1.45];
+    % Right dome outline
+    \draw[ink, line width=1.05pt]
+      (0,1.45) .. controls (1.12,1.45) and (1.72,0.84) .. (1.72,0)
+               .. controls (1.72,-0.84) and (1.12,-1.45) .. (0,-1.45);
+
+    % Local crossing tangle in accent:
+    % Under-strand: p1 (0.82) -> p3 (-0.28)
+    \draw[accent, line width=1.4pt, midarrow=0.33]
+      (-0.12, 0.82) .. controls (0.98, 0.78) and (0.98,-0.22) .. (-0.12,-0.28);
+    % Over-strand: p2 (0.28) -> p4 (-0.82)
+    \draw[accent, line width=1.4pt, over, midarrow=0.62]
+      (-0.12, 0.28) .. controls (0.98, 0.22) and (0.98,-0.78) .. (-0.12,-0.82);
+
+    % 4 puncture dots on S^2
+    \foreach \y in {0.82, 0.28, -0.28, -0.82} {
+      \fill[ink] (-0.12,\y) circle (2.0pt);
+    }
+
+    \node[ink, font=\small] at (0.75,-1.95) {$B_R$};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

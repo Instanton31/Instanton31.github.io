@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+\definecolor{tint}{HTML}{F3F1E8}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.92, line cap=round, line join=round]
+  % Bottom boundary surface Sigma_1
+  \fill[tint] (0,0) ellipse (2.0 and 0.5);
+  \draw[muted, line width=0.8pt, densely dashed] (2.0,0) arc[start angle=0, end angle=180, x radius=2.0, y radius=0.5];
+  \draw[ink, line width=1.05pt] (-2.0,0) arc[start angle=180, end angle=360, x radius=2.0, y radius=0.5];
+
+  % Top boundary surface Sigma_2
+  \fill[tint] (0,4.2) ellipse (2.0 and 0.5);
+  \draw[ink, line width=1.05pt] (0,4.2) ellipse (2.0 and 0.5);
+
+  % Cylinder sides
+  \draw[muted, line width=0.85pt, densely dashed] (-2.0,0) -- (-2.0,4.2);
+  \draw[muted, line width=0.85pt, densely dashed] (2.0,0) -- (2.0,4.2);
+
+  % Connection-configuration paths between A_1 and A_2
+  \draw[ink, line width=1.15pt, opacity=0.85]
+    plot[smooth] coordinates {(-1.20,0.40) (-0.55,1.5) (-0.75,2.9) (-0.70,3.73)};
+  \draw[accent, line width=1.5pt]
+    plot[smooth] coordinates {(0,0.50) (0.45,1.6) (0.15,2.8) (0.20,3.70)};
+  \draw[ink, line width=1.1pt, densely dashed, opacity=0.8]
+    plot[smooth] coordinates {(1.20,0.40) (1.55,1.5) (1.30,2.9) (1.05,3.77)};
+
+  \node[ink, font=\footnotesize, fill=white, inner sep=1.2pt] at (-0.66,2.2) {$1$};
+  \node[accent, font=\footnotesize, fill=white, inner sep=1.2pt] at (0.29,2.2) {$2$};
+  \node[ink, font=\footnotesize, fill=white, inner sep=1.2pt] at (1.42,2.2) {$3$};
+
+  \node[ink, font=\small, anchor=east] at (-2.18,0) {$A_1 = A|_{\Sigma_1}$};
+  \node[ink, font=\small, anchor=east] at (-2.18,4.2) {$A_2 = A|_{\Sigma_2}$};
+  \node[muted, font=\small, anchor=west] at (2.22,2.1) {$M = \Sigma \times [0,T]$};
+\end{tikzpicture}
+\end{document}

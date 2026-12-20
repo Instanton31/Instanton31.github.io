@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>=Stealth},
+  every diagram/.style={color=ink},
+  every arrow/.append style={line width=0.68pt}
+}
+
+\begin{document}
+\begin{tikzcd}[row sep=2.5em, column sep=3.2em]
+  Y \arrow[r, hook] \arrow[d] & X \arrow[dl, dashed, accent, "\exists"] \\
+  I &
+\end{tikzcd}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>=Stealth},
+  every diagram/.style={color=ink},
+  every arrow/.append style={line width=0.68pt}
+}
+
+\begin{document}
+\begin{tikzcd}[column sep=3.8em]
+  \displaystyle\prod_{\alpha \in \Lambda} X_\alpha
+    \arrow[r, shift left=0.65ex, "\Delta"]
+    \arrow[r, shift right=0.65ex, "\pi f_e"']
+  & \displaystyle\prod_{e : \alpha \to \beta} X_\beta
+\end{tikzcd}
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,patterns}
+
+\definecolor{ink}{HTML}{222520}
+\definecolor{accent}{HTML}{AF4827}
+\definecolor{muted}{HTML}{66675F}
+\definecolor{tint}{HTML}{F3F1E8}
+
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position #1 with {\arrow{Stealth[length=5.2pt,width=4pt]}}
+    }
+  },
+  midarrow/.default=0.5,
+  over/.style={
+    preaction={draw=white, line width=4.6pt, line cap=butt}
+  }
+}
+
+% Helper macro to draw the right half-ball shell + 4 punctures
+\newcommand{\drawRightBallShell}{%
+  \draw[ink, line width=1.0pt]
+    (0,1.25) arc[start angle=90, end angle=270, x radius=0.35, y radius=1.25];
+  \draw[muted, line width=0.8pt, densely dashed]
+    (0,-1.25) arc[start angle=-90, end angle=90, x radius=0.35, y radius=1.25];
+  \draw[ink, line width=1.0pt]
+    (0,1.25) .. controls (0.98,1.25) and (1.50,0.72) .. (1.50,0)
+             .. controls (1.50,-0.72) and (0.98,-1.25) .. (0,-1.25);
+}
+
+\newcommand{\drawRightPunctures}{%
+  \foreach \y in {0.72, 0.24, -0.24, -0.72} {
+    \fill[ink] (-0.11,\y) circle (1.9pt);
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[scale=1, line cap=round, line join=round]
+
+  % ============================================================
+  % Left: Common B_L half-ball (vertically centered)
+  % ============================================================
+  \begin{scope}[shift={(0,0)}]
+    \draw[ink, line width=1.0pt]
+      (0.98,1.25) .. controls (-0.65,1.25) and (-1.42,0.76) .. (-1.42,0)
+                  .. controls (-1.42,-0.76) and (-0.65,-1.25) .. (0.98,-1.25);
+    \draw[muted, line width=0.8pt, densely dashed]
+      (0.98,1.25) arc[start angle=90, end angle=270, x radius=0.35, y radius=1.25];
+    \draw[ink, line width=1.0pt]
+      (0.98,-1.25) arc[start angle=-90, end angle=90, x radius=0.35, y radius=1.25];
+
+    % 4 oriented strands drawn first so they emerge seamlessly from the hatched blob
+    \draw[ink, line width=1.2pt, midarrow=0.64] (0.00, 0.72) -- (1.03, 0.72);
+    \draw[ink, line width=1.2pt, midarrow=0.62] (0.26, 0.24) -- (1.03, 0.24);
+    \draw[ink, line width=1.2pt, midarrow=0.40] (1.03,-0.24) -- (0.26,-0.24);
+    \draw[ink, line width=1.2pt, midarrow=0.42] (1.03,-0.72) -- (0.00,-0.72);
+
+    % Hatched interior (explicit clipped hatching for universal SVG compatibility)
+    \def\blobpath{(-0.86,0) .. controls (-0.86,0.76) and (-0.46,0.85) .. (-0.08,0.85)
+                  .. controls (0.30,0.85) and (0.44,0.53) .. (0.44,0)
+                  .. controls (0.44,-0.53) and (0.30,-0.85) .. (-0.08,-0.85)
+                  .. controls (-0.46,-0.85) and (-0.86,-0.76) .. (-0.86,0) -- cycle}
+    \fill[tint] \blobpath;
+    \begin{scope}
+      \clip \blobpath;
+      \foreach \k in {-1.8,-1.65,...,1.8} {
+        \draw[muted, line width=0.52pt, opacity=0.55] (\k,-1.05) -- (\k+1.4,1.05);
+      }
+    \end{scope}
+    \draw[ink, line width=0.88pt] \blobpath;
+
+    \foreach \y in {0.72, 0.24, -0.24, -0.72} {
+      \fill[ink] (1.03,\y) circle (1.85pt);
+    }
+
+    \node[ink, font=\small] at (-0.12,-1.68) {$B_L$};
+  \end{scope}
+
+  % Subtle pairing guides from B_L to the 3 right half-balls
+  \draw[muted, line width=0.75pt, densely dotted] (1.72, 0.35) -- (3.02, 2.75);
+  \draw[muted, line width=0.75pt, densely dotted] (1.72, 0.00) -- (3.02, 0.00);
+  \draw[muted, line width=0.75pt, densely dotted] (1.72,-0.35) -- (3.02,-2.75);
+
+  % ============================================================
+  % Right top: psi_1 (L_1: p2->p4 over p1->p3)
+  % ============================================================
+  \begin{scope}[shift={(3.75,2.85)}]
+    \drawRightBallShell
+    % Under-strand: p1 -> p3
+    \draw[accent, line width=1.35pt, midarrow=0.33]
+      (-0.11, 0.72) .. controls (0.86, 0.69) and (0.86,-0.19) .. (-0.11,-0.24);
+    % Over-strand: p2 -> p4
+    \draw[accent, line width=1.35pt, over, midarrow=0.62]
+      (-0.11, 0.24) .. controls (0.86, 0.19) and (0.86,-0.69) .. (-0.11,-0.72);
+    \drawRightPunctures
+    \node[ink, font=\small, anchor=west] at (1.82, 0) {$\psi_1 \ \text{---}\ L_1$};
+  \end{scope}
+
+  % ============================================================
+  % Right middle: psi_2 (uncrossed smoothing: p1->p4 outer, p2->p3 inner)
+  % ============================================================
+  \begin{scope}[shift={(3.75,0)}]
+    \drawRightBallShell
+    % Outer arc: p1 -> p4
+    \draw[accent, line width=1.35pt, midarrow=0.34]
+      (-0.11, 0.72) .. controls (1.16, 0.63) and (1.16,-0.63) .. (-0.11,-0.72);
+    % Inner arc: p2 -> p3
+    \draw[accent, line width=1.35pt, midarrow=0.48]
+      (-0.11, 0.24) .. controls (0.58, 0.21) and (0.58,-0.21) .. (-0.11,-0.24);
+    \drawRightPunctures
+    \node[ink, font=\small, anchor=west] at (1.82, 0) {$\psi_2 \ \text{---}\ \bigcirc$};
+  \end{scope}
+
+  % ============================================================
+  % Right bottom: psi_3 (L_2: opposite crossing, p1->p3 over p2->p4)
+  % ============================================================
+  \begin{scope}[shift={(3.75,-2.85)}]
+    \drawRightBallShell
+    % Under-strand: p2 -> p4
+    \draw[accent, line width=1.35pt, midarrow=0.66]
+      (-0.11, 0.24) .. controls (0.86, 0.19) and (0.86,-0.69) .. (-0.11,-0.72);
+    % Over-strand: p1 -> p3
+    \draw[accent, line width=1.35pt, over, midarrow=0.33]
+      (-0.11, 0.72) .. controls (0.86, 0.69) and (0.86,-0.19) .. (-0.11,-0.24);
+    \drawRightPunctures
+    \node[ink, font=\small, anchor=west] at (1.82, 0) {$\psi_3 \ \text{---}\ L_2$};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}
