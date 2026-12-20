@@ -4,22 +4,22 @@
 // 2. 在下方 posts 数组顶部添加一条记录即可
 const posts = [
   {
-    slug: 'spinors-in-curved-spacetime',
-    file: 'posts/spinors-in-curved-spacetime.md',
+    slug: 'path-integrals-and-tqft',
+    file: 'posts/path-integrals-and-tqft.md',
     date: '2026-12-21',
     lang: 'zh',
     title: [
-      '第四章　弯曲时空中的旋量场',
-      'Chapter 4: Spinor Fields in Curved Spacetime'
+      '路径积分与拓扑量子场论简介',
+      'A Brief Introduction to Path Integrals and Topological Quantum Field Theory'
     ],
     summary: [
-      '从自旋结构与旋量型张量丛的定义出发，沿二重覆叠拉回 Levi-Civita 联络构造自旋联络，推导任意 (k,l;k\',l\') 型旋量型张量场的协变导数并证明若干基本性质。',
-      'Spin structures, spinor-tensor bundles, the spin connection pulled back from the Levi-Civita connection along the double cover, and covariant derivatives of general (k,l;k\',l\') spinor-tensor fields.'
+      '从最小作用量原理与量子力学路径积分出发，过渡到量子场论与三维陈-西蒙斯拓扑量子场论，介绍 TQFT 函子视角并由威尔逊圈推导纽结的琼斯多项式拆接关系。',
+      'From the principle of least action and Feynman path integrals in quantum mechanics and QFT to 3D Chern–Simons theory as a TQFT functor, deriving the Jones polynomial skein relation via Wilson loops.'
     ],
     tags: [
       ['数学物理', 'Mathematical Physics'],
-      ['旋量分析', 'Spinor Analysis'],
-      ['广义相对论', 'General Relativity']
+      ['路径积分', 'Path Integrals'],
+      ['拓扑量子场论', 'TQFT']
     ]
   }
 ];

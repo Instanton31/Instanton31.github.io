@@ -122,9 +122,11 @@ header {
 nav,
 .lang,
 .actions,
+.cta-group,
 .socials,
 .social,
 .email-cta,
+.cv-cta,
 footer,
 .email-row {
   display: flex;
@@ -291,8 +293,14 @@ h1 {
 }
 
 .actions {
-  gap: 34px;
+  gap: 28px;
   margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.cta-group {
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .email-cta {
@@ -310,6 +318,23 @@ h1 {
 .email-cta:hover {
   opacity: 0.84;
   color: var(--on-button);
+}
+
+.cv-cta {
+  gap: 8px;
+  justify-content: center;
+  padding: 0 18px;
+  height: 49px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.cv-cta:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .socials {
@@ -491,35 +516,47 @@ h2 {
 
 /* Research Interests */
 
+.research-lead {
+  margin-top: 16px;
+  max-width: 48em;
+  font-size: 1.07rem;
+  line-height: 1.9;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+
 .fields {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 37px;
+  margin-top: 34px;
 }
 
 .field {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 5%;
+  justify-content: start;
+  gap: 18px;
   border-left: 1px solid var(--rule);
-  padding: 4px 0;
+  padding: 6px 20px;
 }
 
 .field canvas {
-  width: 36%;
-  max-width: 158px;
+  width: 34%;
+  max-width: 132px;
   height: auto;
+}
+
+.field-text {
+  min-width: 0;
 }
 
 .field:first-child {
   border: none;
-  justify-content: start;
+  padding-left: 0;
 }
 
 .field:last-child {
-  justify-content: end;
-  padding-right: 5%;
+  padding-right: 0;
 }
 
 h3 {
@@ -528,8 +565,16 @@ h3 {
 }
 
 .field small {
-  font: normal 1rem/1.45 var(--serif);
+  display: block;
+  font: normal 0.96rem/1.4 var(--serif);
   color: var(--sub);
+}
+
+.field-desc {
+  margin-top: 7px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--copy);
 }
 
 :lang(en) .field h3 {
@@ -538,7 +583,102 @@ h3 {
 }
 
 :lang(en) .field small {
-  font-size: 0.91rem;
+  font-size: 0.88rem;
+}
+
+:lang(en) .field-desc {
+  font-size: 0.82rem;
+}
+
+/* Open Notes & GitHub Repositories (inside #blog) */
+
+.projects-block {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.sub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sub-head h3 {
+  font: 600 1.18rem/1.4 var(--serif);
+  color: var(--fg);
+}
+
+:lang(en) .sub-head h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.project-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 72%, #f1efe6);
+  transition: border-color 0.18s, background-color 0.18s;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  color: inherit;
+}
+
+.project-card:hover .project-name,
+.project-card:hover .project-arrow {
+  color: var(--accent);
+}
+
+.project-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.project-name {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  transition: color 0.18s;
+}
+
+.project-meta {
+  font-size: 0.76rem;
+  color: var(--sub);
+}
+
+.project-arrow {
+  margin-left: auto;
+  font-size: 0.92rem;
+  color: var(--sub);
+  transition: color 0.18s;
+}
+
+.project-desc {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--copy);
+  text-wrap: pretty;
 }
 
 /* About / Bio */
@@ -575,15 +715,33 @@ h3 {
 }
 
 .bio p + p {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
-.bio .socials {
-  margin-top: 23px;
-}
-
-.bio .social {
+.bio-facts {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 8px;
   font-size: 0.96rem;
+}
+
+.bio-facts > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.bio-facts dt {
+  color: var(--sub);
+  font-size: 0.88rem;
+}
+
+.bio-facts dd {
+  margin: 0;
+  color: var(--fg);
 }
 
 /* Contact */
@@ -643,6 +801,25 @@ h3 {
   white-space: nowrap;
 }
 
+.contact-socials {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-socials .socials {
+  gap: 14px 26px;
+}
+
+.contact-socials .social {
+  font-size: 0.94rem;
+}
+
+.social-handle {
+  color: var(--sub);
+  font-size: 0.86em;
+}
+
 /* Footer & Toast Status */
 
 footer {
@@ -687,12 +864,20 @@ footer {
   }
 
   .fields {
-    gap: 1.5%;
+    gap: 0;
+  }
+
+  .field {
+    padding: 6px 14px;
+    gap: 14px;
+  }
+
+  .field:first-child {
+    padding-left: 0;
   }
 
   .field:last-child {
     padding-right: 0;
-    justify-content: center;
   }
 
   .field canvas {
@@ -776,6 +961,12 @@ footer {
     text-align: center;
     gap: 14px;
     justify-content: start;
+    padding: 6px 10px;
+  }
+
+  .project-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .field canvas {
@@ -922,7 +1113,8 @@ footer {
     gap: 27px;
   }
 
-  .email-cta {
+  .email-cta,
+  .cv-cta {
     padding-inline: 19px;
     height: 45px;
     font-size: 0.93rem;
@@ -983,8 +1175,14 @@ footer {
     line-height: 1.83;
   }
 
-  .bio .socials {
-    gap: 20px;
+  .bio-facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .research-lead {
+    font-size: 1rem;
+    line-height: 1.83;
   }
 
   .fields {
@@ -1046,12 +1244,13 @@ footer {
     max-width: 20px;
   }
 
-  .email-cta {
+  .email-cta,
+  .cv-cta {
     padding-inline: 14px;
   }
 
-  .bio .socials {
-    gap: 12px;
+  .contact-socials .socials {
+    gap: 12px 18px;
   }
 
   .intro h1 {

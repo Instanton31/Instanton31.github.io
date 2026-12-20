@@ -18,6 +18,7 @@
 
   const lineIcons = {
     mail: '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
+    file: '<path d="M14 2H6.5A1.5 1.5 0 0 0 5 3.5v17A1.5 1.5 0 0 0 6.5 22h11a1.5 1.5 0 0 0 1.5-1.5V7l-5-5Z"/><path d="M14 2v5h5M8.5 13h7M8.5 17h5"/>',
     globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
     copy: '<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4.4A1.4 1.4 0 0 0 13.6 3H4.5A1.5 1.5 0 0 0 3 4.5v9a1.5 1.5 0 0 0 1.5 1.5H5"/>',
     done: '<path d="m4 12 5 5L20 6"/>',
@@ -36,16 +37,20 @@
   const externalLink = (url, label, className = '', title = '') =>
     `<a class="${className}" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer"${title ? ` aria-label="${escapeText(title)}" title="${escapeText(title)}"` : ''}>${label}</a>`;
 
-  function renderSocials(withLabels = false) {
+  function renderSocials(withHandles = false) {
     const items = [
       ['github', 'github', 'GitHub'],
       ['zhihu', 'zhihu', t('知乎', 'Zhihu')],
       ['bilibili', 'bili', 'Bilibili']
     ];
     return `<div class="socials">${items
-      .map(([key, iconName, label]) =>
-        externalLink(profile.links[key], icon(iconName, 22) + (withLabels ? label : ''), 'social', label)
-      )
+      .map(([key, iconName, label]) => {
+        const handle = profile.linkHandles?.[key];
+        const textHtml = withHandles
+          ? `<span>${label}${handle ? ` <small class="social-handle">(${escapeText(handle)})</small>` : ''}</span>`
+          : '';
+        return externalLink(profile.links[key], icon(iconName, withHandles ? 19 : 22) + textHtml, 'social', label);
+      })
       .join('')}</div>`;
   }
 
@@ -103,6 +108,9 @@
   }
 
   function renderHero() {
+    const cvButton = profile.cv
+      ? externalLink(profile.cv, icon('file', 18) + t('个人简历', 'CV'), 'cv-cta', t('查看个人简历 (PDF)', 'Curriculum Vitae (PDF)'))
+      : '';
     return `<div class="hero wrap">
       <div class="intro">
         <h1>${escapeText(tr(profile.name))}</h1>
@@ -112,8 +120,11 @@
           <p>${renderStudy()}</p>
         </div>
         <div class="actions">
-          <a class="email-cta" href="mailto:${escapeText(profile.emails[0])}">${icon('mail', 19)}${t('给我发邮件', 'Email me')}</a>
-          ${renderSocials()}
+          <div class="cta-group">
+            <a class="email-cta" href="mailto:${escapeText(profile.emails[0])}">${icon('mail', 19)}${t('给我发邮件', 'Email me')}</a>
+            ${cvButton}
+          </div>
+          ${renderSocials(false)}
         </div>
       </div>
       <div class="diagram">
@@ -122,66 +133,105 @@
     </div>`;
   }
 
+  function renderAbout() {
+    const advisorLink = externalLink(tr(profile.advisorURL), escapeText(tr(profile.advisor)), 'inline-link');
+    return `<section id="about" class="bio wrap">
+      ${renderPhoto()}
+      <div>
+        <h2>${t('关于我', 'About me')}</h2>
+        <p>${escapeText(tr(profile.aboutNote))}</p>
+        <p>${escapeText(tr(profile.philosophy))}</p>
+        <dl class="bio-facts">
+          <div>
+            <dt>${t('教育背景', 'Education')}</dt>
+            <dd>${escapeText(tr(profile.education))}</dd>
+          </div>
+          <div>
+            <dt>${t('指导教师', 'Advisor')}</dt>
+            <dd>${advisorLink}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>`;
+  }
+
   function renderResearch() {
-    const topics = [...profile.fields, profile.topic];
     return `<section class="research wrap" id="research">
       <h2>${t('研究兴趣', 'Research interests')}</h2>
-      <div class="fields">${topics
+      <p class="research-lead">${escapeText(tr(profile.interests))}</p>
+      <div class="fields">${profile.researchAreas
         .map(
-          (pair, index) =>
-            `<div class="field"><canvas data-figure="${index}" width="450" height="290" aria-hidden="true"></canvas><div><h3>${escapeText(tr(pair))}</h3><small>${escapeText(pair[+!en])}</small></div></div>`
+          (area, index) =>
+            `<div class="field"><canvas data-figure="${index}" width="450" height="290" aria-hidden="true"></canvas><div class="field-text"><h3>${escapeText(tr(area.title))}</h3><small>${escapeText(area.title[+!en])}</small><p class="field-desc">${escapeText(tr(area.desc))}</p></div></div>`
         )
         .join('')}</div>
     </section>`;
   }
 
   function renderBlogPreview() {
-    if (typeof posts === 'undefined' || !posts.length) return '';
-    const recent = posts.slice(0, 3);
+    const hasPosts = typeof posts !== 'undefined' && posts.length > 0;
+    const hasProjects = Array.isArray(profile.projects) && profile.projects.length > 0;
+    if (!hasPosts && !hasProjects) return '';
+
+    const recent = hasPosts ? posts.slice(0, 3) : [];
+    const postsHtml = hasPosts
+      ? `<ul class="preview-list">${recent
+          .map((post) => {
+            const langBadge =
+              post.lang === 'zh' && en
+                ? '<span class="preview-lang">中文</span>'
+                : post.lang === 'en' && !en
+                  ? '<span class="preview-lang">English</span>'
+                  : '';
+            return `<li class="preview-item">
+              <a class="preview-card" href="${blogHref(post.slug)}">
+                <time class="preview-date" datetime="${escapeText(post.date)}">${escapeText(post.date)}</time>
+                <div class="preview-body">
+                  <div class="preview-title-row">
+                    <h3>${escapeText(tr(post.title))}</h3>
+                    ${langBadge}
+                  </div>
+                  <p class="preview-summary">${escapeText(tr(post.summary))}</p>
+                  <div class="preview-tags">${(post.tags || [])
+                    .map((tag) => `<span>${escapeText(tr(tag))}</span>`)
+                    .join('')}</div>
+                </div>
+              </a>
+            </li>`;
+          })
+          .join('')}</ul>`
+      : '';
+
+    const projectsHtml = hasProjects
+      ? `<div class="projects-block">
+          <div class="sub-head">
+            <h3>${t('开源笔记与研究草稿', 'Selected Notes & Repositories')}</h3>
+            ${externalLink(profile.links.github, t('查看 GitHub ↗', 'GitHub profile ↗'), 'section-link')}
+          </div>
+          <ul class="project-list">${profile.projects
+            .map(
+              (item) => `<li class="project-item">
+                <a class="project-card" href="${escapeText(item.url)}" target="_blank" rel="noopener noreferrer">
+                  <div class="project-top">
+                    <span class="project-name">${escapeText(item.name)}</span>
+                    <span class="project-meta">${escapeText(tr(item.meta))}</span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <p class="project-desc">${escapeText(tr(item.desc))}</p>
+                </a>
+              </li>`
+            )
+            .join('')}</ul>
+        </div>`
+      : '';
+
     return `<section class="blog-preview wrap" id="blog">
       <div class="section-head">
-        <h2>${t('学术博客', 'Blog')}</h2>
-        <a class="section-link" href="${blogHref()}">${t('全部文章 →', 'All posts →')}</a>
+        <h2>${t('博客与笔记', 'Blog & Notes')}</h2>
+        ${hasPosts ? `<a class="section-link" href="${blogHref()}">${t('全部博客文章 →', 'All blog posts →')}</a>` : ''}
       </div>
-      <ul class="preview-list">${recent
-        .map((post) => {
-          const langBadge =
-            post.lang === 'zh' && en
-              ? '<span class="preview-lang">中文</span>'
-              : post.lang === 'en' && !en
-                ? '<span class="preview-lang">English</span>'
-                : '';
-          return `<li class="preview-item">
-            <a class="preview-card" href="${blogHref(post.slug)}">
-              <time class="preview-date" datetime="${escapeText(post.date)}">${escapeText(post.date)}</time>
-              <div class="preview-body">
-                <div class="preview-title-row">
-                  <h3>${escapeText(tr(post.title))}</h3>
-                  ${langBadge}
-                </div>
-                <p class="preview-summary">${escapeText(tr(post.summary))}</p>
-                <div class="preview-tags">${(post.tags || [])
-                  .map((tag) => `<span>${escapeText(tr(tag))}</span>`)
-                  .join('')}</div>
-              </div>
-            </a>
-          </li>`;
-        })
-        .join('')}</ul>
-    </section>`;
-  }
-
-  function renderAbout() {
-    return `<section id="about" class="bio wrap">
-      ${renderPhoto()}
-      <div>
-        <h2>${t('关于我', 'About me')}</h2>
-        <p>${escapeText(tr(profile.interests))}</p>
-        <p>${escapeText(tr(profile.philosophy))}</p>
-        <p>${escapeText(tr(profile.publicationStatus))}</p>
-        <p>${escapeText(tr(profile.handles))}</p>
-        ${renderSocials(true)}
-      </div>
+      ${postsHtml}
+      ${projectsHtml}
     </section>`;
   }
 
@@ -196,6 +246,7 @@
           <span>${escapeText(tr(profile.group))}&nbsp;<span class="group-number">${safeGroup}</span></span>
           <button type="button" data-copy="${safeGroup}" data-group aria-label="${groupLabel} ${safeGroup}" title="${groupLabel}">${icon('copy', 17)}</button>
         </div>
+        <div class="contact-socials">${renderSocials(true)}</div>
       </div>
     </section>`;
   }

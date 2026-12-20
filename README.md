@@ -34,9 +34,10 @@ Instanton31.github.io/
 
 ## 日常更新内容
 
-- **修改文字、研究方向、论文发表状态、邮箱或链接**：编辑 `js/profile.js`，所有中英文文案均以 `['中文', 'English']` 成对维护。
+- **修改文字、研究方向、开源项目、邮箱或链接**：编辑 `js/profile.js`，所有中英文文案均以 `['中文', 'English']` 成对维护（`emails[0]` 默认作为首屏邮件按钮的收件地址）。
+- **启用个人简历（CV）按钮**：将简历文件放入 `assets/cv.pdf`，再在 `js/profile.js` 中将 `cv: ''` 改为 `cv: 'assets/cv.pdf'`，首页首屏会自动显示 `CV` 按钮。
 - **发布新的学术博客文章**：
-  1. 将 Markdown 文件放入 `posts/` 目录（支持标准 Markdown、表格、脚注 `[^1]` 与 LaTeX 行内 `$...$` / 行间 `$$...$$` 数学公式）；
+  1. 将 Markdown 文件放入 `posts/` 目录（支持标准 Markdown、表格、脚注 `[^1]` 与 LaTeX 行内 `$...$` / 行间 `$$...$$` 数学公式；配图可放 `assets/posts/`）；
   2. 在 `js/posts.js` 的 `posts` 数组顶部添加一条文章元信息即可，首页与博客页会自动更新。
 - **更换个人照片**：替换 `assets/portrait.jpg`（或在 `js/profile.js` 中修改 `photo` 路径）；如需微调裁剪位置，可调整 `css/site.css` 中 `.photo img` 的 `object-position` 与 `transform`。
 

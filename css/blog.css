@@ -485,11 +485,24 @@
 }
 
 .prose img {
-  max-width: 100%;
+  max-width: min(560px, 100%);
   height: auto;
-  border-radius: 6px;
-  margin: 1.4em auto;
+  border-radius: 4px;
+  margin: 1.6em auto 1em;
   display: block;
+  mix-blend-mode: multiply;
+}
+
+.prose p.fig-caption {
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--sub);
+  margin: -0.35em 0 1.75em;
+}
+
+.prose p.fig-caption em {
+  font-style: normal;
 }
 
 /* KaTeX Math Rendering */

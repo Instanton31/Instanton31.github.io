@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Sum over all paths between fixed endpoints in path integral">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#222520" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Axes -->
+  <line x1="76" y1="252" x2="492" y2="252" stroke="#222520" stroke-width="1.35" marker-end="url(#arr2)"/>
+  <line x1="106" y1="268" x2="106" y2="24" stroke="#222520" stroke-width="1.35" marker-end="url(#arr2)"/>
+  <text x="500" y="256" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#222520">x</text>
+  <text x="116" y="34" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#222520">t</text>
+
+  <!-- Endpoint projections -->
+  <line x1="106" y1="214" x2="196" y2="214" stroke="#66675f" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="196" y1="252" x2="196" y2="214" stroke="#66675f" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="106" y1="64" x2="392" y2="64" stroke="#66675f" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="392" y1="252" x2="392" y2="64" stroke="#66675f" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text x="82" y="218" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#66675f">t<tspan dy="4" font-size="10" font-style="normal">1</tspan></text>
+  <text x="82" y="68" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#66675f">t<tspan dy="4" font-size="10" font-style="normal">2</tspan></text>
+  <text x="190" y="270" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#66675f">x<tspan dy="4" font-size="10" font-style="normal">1</tspan></text>
+  <text x="386" y="270" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#66675f">x<tspan dy="4" font-size="10" font-style="normal">2</tspan></text>
+
+  <!-- Path 1: upper smooth detour -->
+  <path d="M 196 214 C 170 142, 224 70, 392 64" fill="none" stroke="#222520" stroke-width="1.3" opacity="0.8"/>
+  <text x="200" y="114" font-family="Georgia, serif" font-size="13.5" fill="#222520">1</text>
+
+  <!-- Path 2: classical stationary path (accent) -->
+  <path d="M 196 214 C 246 168, 316 112, 392 64" fill="none" stroke="#af4827" stroke-width="2.1"/>
+  <text x="278" y="132" font-family="Georgia, serif" font-size="13.5" font-weight="600" fill="#af4827">2</text>
+
+  <!-- Path 3: wavy quantum fluctuation -->
+  <path d="M 196 214 C 232 216, 250 162, 294 156 C 338 150, 344 102, 392 64" fill="none" stroke="#222520" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.85"/>
+  <text x="315" y="170" font-family="Georgia, serif" font-size="13.5" fill="#222520">3</text>
+
+  <!-- Path 4: wide lower fluctuation -->
+  <path d="M 196 214 C 282 238, 378 214, 434 152 C 458 124, 434 84, 392 64" fill="none" stroke="#66675f" stroke-width="1.25"/>
+  <text x="436" y="174" font-family="Georgia, serif" font-size="13.5" fill="#66675f">4</text>
+
+  <!-- More paths cue -->
+  <text x="454" y="140" font-family="Georgia, serif" font-size="16" fill="#66675f">…</text>
+
+  <!-- Endpoints -->
+  <circle cx="196" cy="214" r="4.5" fill="#222520"/>
+  <circle cx="392" cy="64" r="4.5" fill="#222520"/>
+  <text x="148" y="233" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#222520">(x<tspan dy="3" font-size="10" font-style="normal">1</tspan><tspan dy="-3">, t</tspan><tspan dy="3" font-size="10" font-style="normal">1</tspan><tspan dy="-3">)</tspan></text>
+  <text x="404" y="64" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#222520">(x<tspan dy="3" font-size="10" font-style="normal">2</tspan><tspan dy="-3">, t</tspan><tspan dy="3" font-size="10" font-style="normal">2</tspan><tspan dy="-3">)</tspan></text>
+</svg>

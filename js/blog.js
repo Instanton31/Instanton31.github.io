@@ -209,7 +209,7 @@
   }
 
   function enhanceProseAndBuildToc(proseEl) {
-    // Add subtle classes for theorem/definition heading paragraphs and standalone QED markers
+    // Add subtle classes for theorem/definition headings, figure captions, and QED markers
     proseEl.querySelectorAll(':scope > p').forEach((p) => {
       const trimmed = p.textContent.trim();
       if (trimmed === '□' || trimmed === '∎') {
@@ -218,9 +218,18 @@
       }
       if (
         p.children.length === 1 &&
+        p.firstElementChild.tagName === 'EM' &&
+        /^(图|Figure|Fig\.)\s*[:：]/i.test(trimmed) &&
+        p.previousElementSibling?.querySelector('img')
+      ) {
+        p.classList.add('fig-caption');
+        return;
+      }
+      if (
+        p.children.length === 1 &&
         p.firstElementChild.tagName === 'STRONG' &&
         p.firstElementChild.textContent.trim() === trimmed &&
-        /^(定义|定理|命题|引理|推论|例|注|Definition|Theorem|Proposition|Lemma|Corollary|Remark|Example)\b/i.test(
+        /^(定义|定理|命题|引理|推论|例|注|证明|Definition|Theorem|Proposition|Lemma|Corollary|Remark|Example|Claim|Proof)/i.test(
           trimmed
         )
       ) {
